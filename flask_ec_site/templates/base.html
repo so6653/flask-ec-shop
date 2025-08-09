@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}ECサイト{% endblock %}</title>
+  <!-- Bootstrap 5 ダークテーマ用CSS（Bootswatch Darkly） -->
+  <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/darkly/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">ECサイト</a>
+      <div>
+        <a href="{{ url_for('view_cart') }}" class="btn btn-outline-light">
+          🛒 カート
+          {% if session.cart %}
+            <span class="badge bg-light text-primary">{{ session.cart|length }}</span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <nav class="navbar fixed-bottom navbar-dark bg-dark border-top d-md-none">
+    <div class="container justify-content-around">
+      <a href="{{ url_for('index') }}" class="nav-link text-center text-white">
+        <div>🏠<br><small>ホーム</small></div>
+      </a>
+      <a href="{{ url_for('view_cart') }}" class="nav-link text-center text-white">
+        <div>🛒<br><small>カート</small></div>
+      </a>
+      <a href="#" class="nav-link text-center text-white">
+        <div>👤<br><small>マイページ</small></div>
+      </a>
+    </div>
+  </nav>
+  
+
+  <footer class="bg-primary text-light text-center py-3 mt-5 shadow-sm">
+    <small>© 2025 ECサイト. All rights reserved.</small>
+  </footer>
+</body>
+</html>

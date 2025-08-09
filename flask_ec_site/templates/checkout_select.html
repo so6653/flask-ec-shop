@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}支払い方法選択{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">支払い方法を選んでください</h1>
+
+<form method="POST" action="{{ url_for('checkout') }}">
+  <div class="mb-3">
+    <label for="payment_method" class="form-label">支払い方法:</label>
+    <select name="payment_method" id="payment_method" class="form-select">
+      <option value="paypay">PayPay</option>
+      <option value="bank">銀行振込</option>
+      <option value="convenience">コンビニ払い</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">購入する</button>
+</form>
+
+<a href="{{ url_for('view_cart') }}" class="btn btn-link mt-3">← カートに戻る</a>
+{% endblock %}
